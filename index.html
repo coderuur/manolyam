@@ -19,16 +19,17 @@
 
   <style>
     :root {
-      --bg-ink: #080709;
-      --alabaster: #EDE5DC;
-      --alabaster-muted: rgba(237, 229, 220, 0.56);
-      --hairline-light: rgba(237, 229, 220, 0.22);
-      --paper: #F4EFE6;
-      --paper-edge: #E5DDD0;
-      --ink: #1C1716;
-      --ink-muted: #70645E;
-      --oxblood: #6E2231;
-      --oxblood-soft: rgba(110, 34, 49, 0.12);
+      --bg-ink: #0A0408;
+      --alabaster: #FFE6EF;
+      --alabaster-muted: rgba(255, 220, 234, 0.62);
+      --hairline-light: rgba(255, 168, 204, 0.34);
+      --paper: #FFF7FA;
+      --paper-edge: #F0D4DF;
+      --ink: #2A1620;
+      --ink-muted: #845E6F;
+      --oxblood: #AD2A59;
+      --oxblood-hover: #C43669;
+      --rose-soft: #F7A3C2;
     }
 
     * {
@@ -64,7 +65,7 @@
       will-change: transform;
     }
 
-    /* Manolya Yaprağı & Efekt Katmanı */
+    /* Manolya Yaprağı, Kalpler & Efekt Katmanı */
     #fx-canvas {
       position: absolute;
       top: 0;
@@ -77,7 +78,7 @@
       will-change: transform;
     }
 
-    /* Sakin Gece Vignette */
+    /* Romantik Gül Pembesi Gece Vignette */
     .ambient-vignette {
       position: absolute;
       inset: 0;
@@ -85,9 +86,9 @@
       z-index: 2;
       background: radial-gradient(
         ellipse at 50% 48%,
-        rgba(198, 152, 162, 0.055) 0%,
-        rgba(28, 18, 24, 0.04) 46%,
-        rgba(6, 5, 7, 0.72) 88%
+        rgba(255, 96, 156, 0.14) 0%,
+        rgba(145, 28, 76, 0.065) 45%,
+        rgba(8, 3, 7, 0.70) 88%
       );
       transform: translateZ(0);
     }
@@ -104,21 +105,21 @@
 
     .editorial-trigger {
       appearance: none;
-      background: rgba(14, 12, 15, 0.72);
+      background: rgba(34, 12, 24, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--hairline-light);
-      border-radius: 2px;
+      border-radius: 3px;
       padding: 10px 16px;
       color: var(--alabaster);
       font-family: 'DM Sans', sans-serif;
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
       transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.15s ease;
       touch-action: manipulation;
@@ -127,14 +128,14 @@
     .editorial-trigger svg {
       width: 14px;
       height: 14px;
-      stroke: currentColor;
-      opacity: 0.82;
+      stroke: var(--rose-soft);
+      fill: rgba(247, 163, 194, 0.24);
       flex-shrink: 0;
     }
 
     .editorial-trigger:hover {
-      background: rgba(237, 229, 220, 0.09);
-      border-color: rgba(237, 229, 220, 0.45);
+      background: rgba(88, 24, 56, 0.78);
+      border-color: rgba(255, 178, 212, 0.62);
       color: #FFFFFF;
     }
 
@@ -142,13 +143,13 @@
       transform: scale(0.98);
     }
 
-    /* Alt merkezde sakin ipucu */
+    /* Alt merkezde sakin pembe ipucu */
     .bottom-hint {
       position: fixed;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      color: rgba(237, 229, 220, 0.42);
+      color: rgba(255, 198, 222, 0.56);
       font-family: 'DM Sans', sans-serif;
       font-size: 12px;
       font-weight: 400;
@@ -160,7 +161,7 @@
     }
 
     /* ===================================================
-       MEKTUP & ŞİFRE MODALI (ARŞİV KAĞIDI ESTETİĞİ)
+       MEKTUP & ŞİFRE MODALI (PUDRA PEMBESİ MEKTUP KAĞIDI)
        =================================================== */
     .modal-backdrop {
       position: fixed;
@@ -168,7 +169,7 @@
       left: 0;
       width: 100vw;
       height: 100vh;
-      background: rgba(8, 7, 9, 0.84);
+      background: rgba(14, 5, 11, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       z-index: 100;
@@ -193,10 +194,12 @@
       width: 100%;
       max-width: 440px;
       background-color: var(--paper);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      border-radius: 3px;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #FFF9FB 0%, #FCEEF4 100%);
+      border-radius: 4px;
       padding: 40px 34px 36px;
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 26px 64px rgba(10, 2, 8, 0.72);
       position: relative;
       border: 1px solid var(--paper-edge);
       color: var(--ink);
@@ -210,9 +213,9 @@
       content: '';
       position: absolute;
       inset: 10px;
-      border: 1px solid rgba(28, 23, 22, 0.11);
+      border: 1px solid rgba(173, 42, 89, 0.18);
       pointer-events: none;
-      border-radius: 1px;
+      border-radius: 2px;
     }
 
     .modal-backdrop.open .stationery-sheet {
@@ -238,8 +241,8 @@
     }
 
     .sheet-close:hover {
-      color: var(--ink);
-      background: rgba(28, 23, 22, 0.05);
+      color: var(--oxblood);
+      background: rgba(173, 42, 89, 0.07);
     }
 
     .sheet-close svg {
@@ -261,13 +264,13 @@
     .stage-mark {
       display: flex;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       color: var(--oxblood);
     }
 
     .stage-mark svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
     }
 
@@ -288,16 +291,29 @@
       font-weight: 500;
       font-size: 32px;
       line-height: 1.15;
-      color: var(--ink);
+      color: #881F46;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .sheet-rule {
-      width: 38px;
-      height: 1px;
-      background: rgba(110, 34, 49, 0.36);
+    .sheet-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       margin: 0 auto 22px;
+    }
+
+    .sheet-divider span {
+      width: 28px;
+      height: 1px;
+      background: rgba(173, 42, 89, 0.30);
+    }
+
+    .sheet-divider svg {
+      width: 12px;
+      height: 12px;
+      fill: rgba(173, 42, 89, 0.72);
     }
 
     .lock-subtitle {
@@ -319,7 +335,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid rgba(28, 23, 22, 0.28);
+      border-bottom: 1px solid rgba(132, 94, 111, 0.36);
       transition: border-color 0.2s ease;
     }
 
@@ -354,7 +370,7 @@
     }
 
     .pass-input::placeholder {
-      color: rgba(112, 100, 94, 0.65);
+      color: rgba(132, 94, 111, 0.65);
       letter-spacing: 0.04em;
     }
 
@@ -374,7 +390,7 @@
     }
 
     .toggle-vis:hover {
-      color: var(--ink);
+      color: var(--oxblood);
     }
 
     .toggle-vis svg {
@@ -401,10 +417,10 @@
       width: 100%;
       margin-top: 2px;
       padding: 13px 20px;
-      background: var(--ink);
-      color: var(--paper);
-      border: 1px solid var(--ink);
-      border-radius: 2px;
+      background: var(--oxblood);
+      color: #FFF7FA;
+      border: 1px solid var(--oxblood);
+      border-radius: 3px;
       font-family: 'DM Sans', sans-serif;
       font-size: 12px;
       font-weight: 500;
@@ -416,8 +432,8 @@
     }
 
     .unlock-btn:hover {
-      background: var(--oxblood);
-      border-color: var(--oxblood);
+      background: var(--oxblood-hover);
+      border-color: var(--oxblood-hover);
     }
 
     .unlock-btn:active {
@@ -428,9 +444,9 @@
     .letter-body {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 22px;
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.75;
-      color: #231C1A;
+      color: #341B27;
       white-space: pre-wrap;
       text-align: center;
       max-height: 54vh;
@@ -505,9 +521,8 @@
   <!-- SAĞ ÜST: SANA BİR MEKTUP VAR BUTONU -->
   <div class="letter-btn">
     <button class="editorial-trigger" id="openLetterBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="1"></rect>
-        <path d="M3 6.5l9 6.5 9-6.5"></path>
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20.4C12 20.4 3.5 14.9 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.8 4 11.2 4.8 12 6.1C12.8 4.8 14.2 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 14.9 12 20.4 12 20.4Z"></path>
       </svg>
       <span>Sana Bir Mektup Var</span>
     </button>
@@ -535,7 +550,11 @@
         </div>
         <div class="sheet-kicker">Özel Not</div>
         <h2 class="sheet-title" id="sheetHeading">Sana Bir Mektup Var</h2>
-        <div class="sheet-rule"></div>
+        <div class="sheet-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.4-8.5-11.4C3.5 6.8 5.6 4.7 8.3 4.7c1.6 0 3 .8 3.7 2.1.7-1.3 2.1-2.1 3.7-2.1 2.7 0 4.8 2.1 4.8 4.9C20.5 15.6 12 21 12 21z"/></svg>
+          <span></span>
+        </div>
         <p class="lock-subtitle">Mektubu okumak için şifreyi gir.</p>
 
         <form class="pass-form" id="passForm" autocomplete="off">
@@ -567,7 +586,11 @@
       <div class="stage hidden" id="letterStage">
         <div class="sheet-kicker">Özel Not</div>
         <h2 class="sheet-title">Sana Bir Mektup Var</h2>
-        <div class="sheet-rule"></div>
+        <div class="sheet-divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.4-8.5-11.4C3.5 6.8 5.6 4.7 8.3 4.7c1.6 0 3 .8 3.7 2.1.7-1.3 2.1-2.1 3.7-2.1 2.7 0 4.8 2.1 4.8 4.9C20.5 15.6 12 21 12 21z"/></svg>
+          <span></span>
+        </div>
         <div class="letter-body" id="letterBody"></div>
       </div>
     </div>
@@ -603,23 +626,23 @@
     // =========================================================
     const bouquet = [
       // 1. Merkez: Canlı Gül & Saf Porselen Manolya (Soulangeana)
-      { x:  0.00, y:  0.34, z:  0.22, rx: -0.15, ry:  0.00, rot: 0.10, s: 0.38, c: [242,  78, 128], mid: [252, 224, 234], tip: [255, 252, 250], d: 0.00 },
+      { x:  0.00, y:  0.34, z:  0.22, rx: -0.15, ry:  0.00, rot: 0.10, s: 0.38, c: [255,  55, 125], mid: [255, 225, 238], tip: [255, 255, 255], d: 0.00 },
       // 2. Sol Orta: Şarap & Mor Kadife Manolya (Nigra)
-      { x: -0.28, y:  0.06, z:  0.34, rx: -0.05, ry: -0.22, rot: 0.35, s: 0.37, c: [214,  48,  98], mid: [246, 162, 192], tip: [253, 244, 246], d: 0.25 },
+      { x: -0.28, y:  0.06, z:  0.34, rx: -0.05, ry: -0.22, rot: 0.35, s: 0.37, c: [230,  30,  95], mid: [255, 155, 195], tip: [255, 245, 250], d: 0.25 },
       // 3. Sağ Orta: Saf Porselen Beyazı Yıldız Manolyası (Stellata)
-      { x:  0.29, y:  0.02, z:  0.32, rx: -0.05, ry:  0.22, rot: 0.20, s: 0.38, c: [244, 222, 228], mid: [253, 247, 246], tip: [255, 253, 250], d: 0.40 },
+      { x:  0.29, y:  0.02, z:  0.32, rx: -0.05, ry:  0.22, rot: 0.20, s: 0.38, c: [250, 225, 235], mid: [255, 250, 252], tip: [255, 255, 255], d: 0.40 },
       // 4. Ön Alt: Narin Şeftali & Krem Manolya
-      { x:  0.00, y: -0.20, z:  0.44, rx:  0.12, ry:  0.02, rot: 0.45, s: 0.35, c: [240, 118, 126], mid: [252, 220, 212], tip: [255, 250, 245], d: 0.55 },
+      { x:  0.00, y: -0.20, z:  0.44, rx:  0.12, ry:  0.02, rot: 0.45, s: 0.35, c: [255, 110, 135], mid: [255, 220, 225], tip: [255, 252, 250], d: 0.55 },
       // 5. Sol Alt: Masum Pudra Pembesi Manolya
-      { x: -0.45, y: -0.15, z:  0.15, rx:  0.05, ry: -0.35, rot: 0.15, s: 0.30, c: [232, 108, 152], mid: [250, 210, 225], tip: [254, 250, 251], d: 0.70 },
+      { x: -0.45, y: -0.15, z:  0.15, rx:  0.05, ry: -0.35, rot: 0.15, s: 0.30, c: [245,  95, 155], mid: [255, 210, 230], tip: [255, 252, 255], d: 0.70 },
       // 6. Sağ Üst: Koyu Kadife Gül Manolyası
-      { x:  0.46, y:  0.18, z:  0.14, rx: -0.10, ry:  0.35, rot: 0.50, s: 0.30, c: [208,  48,  88], mid: [244, 150, 178], tip: [252, 236, 242], d: 0.65 },
+      { x:  0.46, y:  0.18, z:  0.14, rx: -0.10, ry:  0.35, rot: 0.50, s: 0.30, c: [225,  35,  85], mid: [255, 145, 180], tip: [255, 235, 245], d: 0.65 },
       // 7. Sol Üst: Açık Pembe İpek Manolya
-      { x: -0.24, y:  0.44, z: -0.04, rx: -0.22, ry: -0.18, rot: 0.25, s: 0.28, c: [238, 134, 174], mid: [252, 220, 234], tip: [255, 252, 252], d: 0.85 },
+      { x: -0.24, y:  0.44, z: -0.04, rx: -0.22, ry: -0.18, rot: 0.25, s: 0.28, c: [250, 130, 180], mid: [255, 220, 240], tip: [255, 255, 255], d: 0.85 },
       // 8. Sağ Tepe: Şampanya Porselen Manolya
-      { x:  0.26, y:  0.42, z: -0.05, rx: -0.22, ry:  0.20, rot: 0.40, s: 0.28, c: [242, 148, 128], mid: [252, 234, 218], tip: [255, 252, 248], d: 0.90 },
+      { x:  0.26, y:  0.42, z: -0.05, rx: -0.22, ry:  0.20, rot: 0.40, s: 0.28, c: [255, 140, 155], mid: [255, 232, 235], tip: [255, 255, 253], d: 0.90 },
       // 9. Sağ Alt: Derin Aşk Manolyası
-      { x:  0.41, y: -0.26, z:  0.18, rx:  0.15, ry:  0.32, rot: 0.05, s: 0.28, c: [222,  54,  86], mid: [248, 166, 184], tip: [254, 244, 246], d: 1.00 }
+      { x:  0.41, y: -0.26, z:  0.18, rx:  0.15, ry:  0.32, rot: 0.05, s: 0.28, c: [240,  45,  88], mid: [255, 165, 190], tip: [255, 245, 249], d: 1.00 }
     ];
 
     let currentScale = 0;
@@ -634,15 +657,15 @@
       bgTextCanvas.height = h;
       bgTextCtx.clearRect(0, 0, w, h);
 
-      const fontSize = Math.floor(Math.max(32, Math.min(w * 0.072, h * 0.095)));
-      bgTextCtx.font = `italic 400 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const fontSize = Math.floor(Math.max(32, Math.min(w * 0.075, h * 0.095)));
+      bgTextCtx.font = `italic 500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
       bgTextCtx.textAlign = 'left';
       bgTextCtx.textBaseline = 'top';
-      bgTextCtx.fillStyle = 'rgba(237, 229, 220, 0.055)';
+      bgTextCtx.fillStyle = 'rgba(255, 178, 212, 0.11)';
 
       const text = bgCustomText + '     ';
       const stepX = bgTextCtx.measureText(text).width;
-      const stepY = fontSize * 1.55;
+      const stepY = fontSize * 1.5;
 
       for (let y = -stepY, row = 0; y < h + stepY; y += stepY, row++) {
         const offsetX = (row % 2 === 0) ? 0 : -stepX * 0.5;
@@ -690,6 +713,7 @@
 
       renderBgTextCanvas();
       initParticles();
+      initHearts();
       initSparkles();
       bursts = [];
       shockwaves = [];
@@ -926,17 +950,27 @@
     }
 
     // =========================================================
-    // 2. UÇUŞAN MANOLYA YAPRAKLARI, PERİ TOZU & İNTERAKTİF PATLAMA
+    // 2. UÇUŞAN MANOLYA YAPRAKLARI, KALPLER, PERİ TOZU & PATLAMA
     // =========================================================
     let petals = [];
+    let hearts = [];
     let sparkles = [];
     let bursts = [];
     let shockwaves = [];
 
+    function drawHeartShape(c, s) {
+      c.beginPath();
+      c.moveTo(0, -s * 0.25);
+      c.bezierCurveTo(-s * 0.5, -s * 0.9, -s * 1.05, -s * 0.15, 0, s * 0.55);
+      c.bezierCurveTo(s * 1.05, -s * 0.15, s * 0.5, -s * 0.9, 0, -s * 0.25);
+      c.closePath();
+      c.fill();
+    }
+
     function initParticles() {
       petals = [];
       const isMobile = w < 768;
-      const count = isMobile ? 18 : Math.min(30, Math.floor(w / 44));
+      const count = isMobile ? 16 : Math.min(28, Math.floor(w / 46));
       for (let i = 0; i < count; i++) {
         petals.push({
           x: Math.random() * w,
@@ -948,8 +982,30 @@
           vy: 0,
           angle: Math.random() * Math.PI * 2,
           angularSpeed: (Math.random() - 0.5) * 0.032,
-          opacity: 0.22 + Math.random() * 0.44,
-          color: Math.random() > 0.48 ? 'rgba(248, 238, 236,' : 'rgba(235, 178, 196,'
+          opacity: 0.24 + Math.random() * 0.48,
+          color: Math.random() > 0.45 ? 'rgba(255, 224, 238,' : 'rgba(255, 148, 190,'
+        });
+      }
+    }
+
+    function initHearts() {
+      hearts = [];
+      const isMobile = w < 768;
+      const count = isMobile ? 12 : 20;
+      for (let i = 0; i < count; i++) {
+        hearts.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 5.5 + Math.random() * 6.5,
+          speedY: -(0.35 + Math.random() * 0.65),
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.015 + Math.random() * 0.02,
+          vx: 0,
+          vy: 0,
+          rot: (Math.random() - 0.5) * 0.5,
+          vRot: (Math.random() - 0.5) * 0.014,
+          opacity: 0.22 + Math.random() * 0.42,
+          color: Math.random() > 0.45 ? 'rgba(255, 128, 176,' : 'rgba(255, 185, 214,'
         });
       }
     }
@@ -972,7 +1028,7 @@
       }
     }
 
-    // Tıklanan / Dokunulan noktadan parçacıkları dışa doğru savurma
+    // Tıklanan / Dokunulan noktadan yaprakları, kalpleri ve parıltıları savurma
     function triggerInteractiveBlast(cx, cy) {
       const isMobile = w < 768;
 
@@ -987,6 +1043,20 @@
           p.vx += (dx / dist) * power;
           p.vy += (dy / dist) * power - 2.5;
           p.angularSpeed = (Math.random() - 0.5) * 0.22;
+        }
+      }
+
+      for (let i = 0; i < hearts.length; i++) {
+        const ht = hearts[i];
+        const dx = ht.x - cx;
+        const dy = ht.y - cy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const blastRadius = Math.max(w, h) * 0.75;
+        if (dist < blastRadius) {
+          const power = Math.pow(1 - dist / blastRadius, 1.15) * 26;
+          ht.vx += (dx / dist) * power;
+          ht.vy += (dy / dist) * power - 2.2;
+          ht.vRot = (Math.random() - 0.5) * 0.16;
         }
       }
 
@@ -1007,26 +1077,28 @@
         x: cx,
         y: cy,
         r: 6,
-        maxR: Math.min(w, h) * 0.38,
-        alpha: 0.72
+        maxR: Math.min(w, h) * 0.40,
+        alpha: 0.78
       });
 
-      const burstCount = isMobile ? 18 : 30;
+      const burstCount = isMobile ? 20 : 32;
       for (let i = 0; i < burstCount; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = 2.0 + Math.random() * 9.0;
+        const spd = 2.0 + Math.random() * 9.2;
+        const rType = Math.random();
+        const kind = rType < 0.42 ? 'heart' : (rType < 0.76 ? 'petal' : 'dot');
         bursts.push({
           x: cx,
           y: cy,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.0,
-          size: 2.0 + Math.random() * 5.2,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.26,
-          alpha: 0.95,
-          decay: 0.013 + Math.random() * 0.016,
-          isPetal: Math.random() > 0.45,
-          color: Math.random() > 0.5 ? '248, 238, 236' : (Math.random() > 0.4 ? '234, 178, 198' : '242, 222, 186')
+          vy: Math.sin(ang) * spd - 1.2,
+          size: kind === 'heart' ? (4.5 + Math.random() * 5.2) : (2.2 + Math.random() * 5.2),
+          rot: (Math.random() - 0.5) * 0.9,
+          vRot: (Math.random() - 0.5) * 0.18,
+          alpha: 0.96,
+          decay: 0.012 + Math.random() * 0.015,
+          kind,
+          color: Math.random() > 0.45 ? '255, 130, 178' : (Math.random() > 0.4 ? '255, 210, 230' : '255, 175, 208')
         });
       }
     }
@@ -1034,7 +1106,7 @@
     function drawFX() {
       fxCtx.clearRect(0, 0, w, h);
 
-      // A) İnce Şok Dalgası Halkaları
+      // A) İnce Pembe Şok Dalgası Halkaları
       for (let i = shockwaves.length - 1; i >= 0; i--) {
         const sw = shockwaves[i];
         sw.r += 6.2;
@@ -1046,18 +1118,18 @@
         fxCtx.save();
         fxCtx.beginPath();
         fxCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-        fxCtx.strokeStyle = `rgba(237, 224, 218, ${sw.alpha * 0.42})`;
-        fxCtx.lineWidth = 1.4;
+        fxCtx.strokeStyle = `rgba(255, 165, 204, ${sw.alpha * 0.50})`;
+        fxCtx.lineWidth = 1.6;
         fxCtx.stroke();
         fxCtx.restore();
       }
 
-      // B) İnteraktif Patlama Parçacıkları
+      // B) İnteraktif Patlama Parçacıkları (Kalpler, Yapraklar & Parıltılar)
       for (let i = bursts.length - 1; i >= 0; i--) {
         const b = bursts[i];
         b.vx *= 0.94;
         b.vy *= 0.94;
-        b.vy += 0.09;
+        b.vy += 0.08;
         b.x += b.vx;
         b.y += b.vy;
         b.rot += b.vRot;
@@ -1073,7 +1145,9 @@
         fxCtx.rotate(b.rot);
         fxCtx.fillStyle = `rgba(${b.color}, ${b.alpha})`;
 
-        if (b.isPetal) {
+        if (b.kind === 'heart') {
+          drawHeartShape(fxCtx, b.size);
+        } else if (b.kind === 'petal') {
           fxCtx.beginPath();
           fxCtx.ellipse(0, 0, b.size * 1.45, b.size * 0.82, 0, 0, Math.PI * 2);
           fxCtx.fill();
@@ -1113,21 +1187,51 @@
         fxCtx.restore();
       }
 
-      // D) Yükselen Şampanya Işıltıları
+      // D) Süzülen Narin Pembe Kalpler
+      for (let i = 0; i < hearts.length; i++) {
+        const ht = hearts[i];
+        ht.vx *= 0.93;
+        ht.vy *= 0.93;
+        ht.vRot *= 0.96;
+        ht.swayPhase += ht.swaySpeed;
+        ht.y += ht.speedY + ht.vy;
+        ht.x += Math.sin(ht.swayPhase) * 0.55 + ht.vx;
+        ht.rot += ht.vRot;
+
+        if (ht.y < -25) {
+          ht.y = h + 20;
+          ht.x = Math.random() * w;
+          ht.vx = 0;
+          ht.vy = 0;
+        } else if (ht.y > h + 30) {
+          ht.y = -20;
+        }
+        if (ht.x < -30) ht.x = w + 10;
+        else if (ht.x > w + 30) ht.x = -10;
+
+        fxCtx.save();
+        fxCtx.translate(ht.x, ht.y);
+        fxCtx.rotate(ht.rot);
+        fxCtx.fillStyle = `${ht.color}${ht.opacity})`;
+        drawHeartShape(fxCtx, ht.size);
+        fxCtx.restore();
+      }
+
+      // E) Yükselen Pembe-Altın Işıltılar
       for (let i = 0; i < sparkles.length; i++) {
         const s = sparkles[i];
         s.vx = (s.vx || 0) * 0.92;
         s.extraVy = (s.extraVy || 0) * 0.92;
         s.y += s.vy + s.extraVy;
         s.x += s.vx;
-        s.alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(Date.now() * 0.003 * s.sp + i));
+        s.alpha = 0.28 + 0.56 * (0.5 + 0.5 * Math.sin(Date.now() * 0.003 * s.sp + i));
         if (s.y < h * 0.20) {
           s.y = h * 0.65 + Math.random() * 60;
           s.x = w * 0.5 + (Math.random() - 0.5) * (w < 640 ? w * 0.75 : 360);
           s.vx = 0;
           s.extraVy = 0;
         }
-        fxCtx.fillStyle = `rgba(246, 224, 192, ${s.alpha * 0.78})`;
+        fxCtx.fillStyle = `rgba(255, 212, 224, ${s.alpha * 0.82})`;
         fxCtx.beginPath();
         fxCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         fxCtx.fill();
@@ -1148,7 +1252,7 @@
       zbuf.fill(-1e9);
       cbuf.fill(null);
 
-      ctx.fillStyle = '#080709';
+      ctx.fillStyle = '#0A0408';
       ctx.fillRect(0, 0, w, h);
 
       // Yıldızlar
@@ -1156,8 +1260,8 @@
       ctx.textBaseline = 'top';
       for (let i = 0; i < stars.length; i++) {
         const d = stars[i];
-        const a = 0.12 + 0.36 * (0.5 + 0.5 * Math.sin(sec * d.sp + d.p));
-        ctx.fillStyle = d.isWarm ? `rgba(238,214,218,${a.toFixed(2)})` : `rgba(244,240,236,${a.toFixed(2)})`;
+        const a = 0.14 + 0.42 * (0.5 + 0.5 * Math.sin(sec * d.sp + d.p));
+        ctx.fillStyle = d.isWarm ? `rgba(255,172,210,${a.toFixed(2)})` : `rgba(255,242,248,${a.toFixed(2)})`;
         ctx.fillText(d.isWarm ? '*' : '.', d.x, d.y);
       }
 

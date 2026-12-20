@@ -1182,6 +1182,9 @@
       }
     }
 
+    let bloomDuration = 5.2;
+    let bloomDelayMult = 1.5;
+
     // =========================================================
     // 3. ANA ANİMASYON DÖNGÜSÜ (60 FPS / 120 FPS KESİNTİSİZ AKICI)
     // =========================================================
@@ -1216,12 +1219,11 @@
       const globalSway = Math.sin(sec * 0.8) * 0.015;
       drawWrapper(globalSway, isMobile);
 
-      // Çiçeklerin yavaş, kademeli ve zarif açılması (5.2 saniye)
-      const bloomDuration = 5.2;
+      // Çiçeklerin kademeli ve zarif açılması (ilk açılış 5.2s, tıklayınca 3.2s)
       for (let i = 0; i < bouquet.length; i++) {
         const f = bouquet[i];
         const sway = globalSway + Math.sin(sec * 0.9 + i * 0.85) * 0.012;
-        const p = Math.max(0, Math.min(1, (sec - f.d * 1.5) / bloomDuration));
+        const p = Math.max(0, Math.min(1, (sec - f.d * bloomDelayMult) / bloomDuration));
         const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         const bloom = 0.08 + 0.92 * ease;
 
@@ -1553,6 +1555,8 @@
       const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : w * 0.5);
       const clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : h * 0.5);
 
+      bloomDuration = 3.2;
+      bloomDelayMult = 0.9;
       t0 = null;
       triggerInteractiveBlast(clientX, clientY);
       playAudioInstant();
